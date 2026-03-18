@@ -1,0 +1,5 @@
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/BalloonLift__bg292__Qt12QQ_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/AccelConcaveSpin__bg212__NFdwUo_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/AccelSurfaceSpin__bg222__QZ2PE4_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/BalloonTether__bg238__DxDc80_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/BalloonFloat__bg302__p4KZYD_trajectory

@@ -426,14 +426,15 @@ def render_compute_metrics_oneSplit(model_path, load2gpu_on_the_fly, is_6dof, na
         if args.no_metrics:
             # return empty Fourier dicts to keep signature consistent
             if use_seg_mask:
-                return psnr_dict_full, ssim_dict_full, lpips_dict_full, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+                return psnr_dict_full, ssim_dict_full, lpips_dict_full, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
             else:
-                return psnr_dict_full, ssim_dict_full, lpips_dict_full, {}, {}, {}, {}
+                return psnr_dict_full, ssim_dict_full, lpips_dict_full, {}, {}, {}, {}, {}
 
-        Fourier_Phase_Similarity = defaultdict(list)
-        Fourier_FFT_Low_Freq_Energy_Ratio = defaultdict(list)
-        Fourier_Color_Tune_Sim = defaultdict(list)
-        Fourier_Spectral_Realsm = defaultdict(list)
+        DySyn_dict = defaultdict(list)
+        DySyn_previous_dict = defaultdict(list)
+        DyTra_log_dict = defaultdict(list)
+        DyTra_kl_dict = defaultdict(list)
+        DyTra_previous_dict = defaultdict(list)
 
         for key, value in pred_dict.items():
             pred_dict[key] = sorted(pred_dict[key], key=lambda x: x[1])
@@ -446,10 +447,11 @@ def render_compute_metrics_oneSplit(model_path, load2gpu_on_the_fly, is_6dof, na
             gt_batch = torch.stack(gt_gpu).unsqueeze(0)
             batch = {"gt": gt_batch, "output": pred_batch, "captions": ["None"]}
             results = evaluator.evaluate(batch=batch)
-            Fourier_Phase_Similarity[key].append(results['Phase_Similarity'])
-            Fourier_FFT_Low_Freq_Energy_Ratio[key].append(results['FFT_Low_Freq_Energy_Ratio'])
-            Fourier_Color_Tune_Sim[key].append(results['Color_Tune_Sim'])
-            Fourier_Spectral_Realsm[key].append(results['Spectral_Realsm'])
+            DySyn_dict[key].append(results.get('DySyn', float('nan')))
+            DySyn_previous_dict[key].append(results.get('DySyn_previous', float('nan')))
+            DyTra_log_dict[key].append(results.get('DyTra_log', float('nan')))
+            DyTra_kl_dict[key].append(results.get('DyTra_kl', float('nan')))
+            DyTra_previous_dict[key].append(results.get('DyTra_previous', float('nan')))
             # cleanup
             del pred_batch, gt_batch, pred_gpu, gt_gpu
             torch.cuda.empty_cache()
@@ -458,10 +460,10 @@ def render_compute_metrics_oneSplit(model_path, load2gpu_on_the_fly, is_6dof, na
             return (psnr_dict_full, ssim_dict_full, lpips_dict_full,
                     psnr_dict_fg, ssim_dict_fg, lpips_dict_fg,
                     psnr_dict_bg, ssim_dict_bg, lpips_dict_bg,
-                    Fourier_Phase_Similarity, Fourier_FFT_Low_Freq_Energy_Ratio, Fourier_Color_Tune_Sim, Fourier_Spectral_Realsm)
+                    DySyn_dict, DySyn_previous_dict, DyTra_log_dict, DyTra_kl_dict, DyTra_previous_dict)
         else:
             return (psnr_dict_full, ssim_dict_full, lpips_dict_full,
-                    Fourier_Phase_Similarity, Fourier_FFT_Low_Freq_Energy_Ratio, Fourier_Color_Tune_Sim, Fourier_Spectral_Realsm)
+                    DySyn_dict, DySyn_previous_dict, DyTra_log_dict, DyTra_kl_dict, DyTra_previous_dict)
 
     if use_seg_mask:
         return (psnr_dict_full, ssim_dict_full, lpips_dict_full,
@@ -544,25 +546,25 @@ def render_compute_metrics(dataset: ModelParams, iteration: int, pipeline: Pipel
                 scene.getTestCameras(), gaussians, pipeline, background, deform, args,
                 static_threshold, dt=dt, extrapolate=True)
             # test_result may contain Fourier dicts and background metrics
-            if use_seg_mask and len(test_result) == 13:
-                test_psnr_dict_full, test_ssim_dict_full, test_lpips_dict_full, test_psnr_dict_fg, test_ssim_dict_fg, test_lpips_dict_fg, test_psnr_dict_bg, test_ssim_dict_bg, test_lpips_dict_bg, Fourier_Phase_Similarity, Fourier_FFT_Low_Freq_Energy_Ratio, Fourier_Color_Tune_Sim, Fourier_Spectral_Realsm = test_result
-            elif len(test_result) == 7:
-                test_psnr_dict_full, test_ssim_dict_full, test_lpips_dict_full, Fourier_Phase_Similarity, Fourier_FFT_Low_Freq_Energy_Ratio, Fourier_Color_Tune_Sim, Fourier_Spectral_Realsm = test_result
+            if use_seg_mask and len(test_result) == 14:
+                test_psnr_dict_full, test_ssim_dict_full, test_lpips_dict_full, test_psnr_dict_fg, test_ssim_dict_fg, test_lpips_dict_fg, test_psnr_dict_bg, test_ssim_dict_bg, test_lpips_dict_bg, DySyn_dict, DySyn_previous_dict, DyTra_log_dict, DyTra_kl_dict, DyTra_previous_dict = test_result
+            elif len(test_result) == 8:
+                test_psnr_dict_full, test_ssim_dict_full, test_lpips_dict_full, DySyn_dict, DySyn_previous_dict, DyTra_log_dict, DyTra_kl_dict, DyTra_previous_dict = test_result
                 test_psnr_dict_fg = test_ssim_dict_fg = test_lpips_dict_fg = {}
                 test_psnr_dict_bg = test_ssim_dict_bg = test_lpips_dict_bg = {}
             elif use_seg_mask and len(test_result) == 9:
                 test_psnr_dict_full, test_ssim_dict_full, test_lpips_dict_full, test_psnr_dict_fg, test_ssim_dict_fg, test_lpips_dict_fg, test_psnr_dict_bg, test_ssim_dict_bg, test_lpips_dict_bg = test_result
-                Fourier_Phase_Similarity = Fourier_FFT_Low_Freq_Energy_Ratio = Fourier_Color_Tune_Sim = Fourier_Spectral_Realsm = {}
+                DySyn_dict = DySyn_previous_dict = DyTra_log_dict = DyTra_kl_dict = DyTra_previous_dict = {}
             else:
                 test_psnr_dict_full, test_ssim_dict_full, test_lpips_dict_full = test_result[:3]
                 test_psnr_dict_fg = test_ssim_dict_fg = test_lpips_dict_fg = {}
                 test_psnr_dict_bg = test_ssim_dict_bg = test_lpips_dict_bg = {}
-                Fourier_Phase_Similarity = Fourier_FFT_Low_Freq_Energy_Ratio = Fourier_Color_Tune_Sim = Fourier_Spectral_Realsm = {}
+                DySyn_dict = DySyn_previous_dict = DyTra_log_dict = DyTra_kl_dict = DyTra_previous_dict = {}
         else:
             test_psnr_dict_full = test_ssim_dict_full = test_lpips_dict_full = {}
             test_psnr_dict_fg = test_ssim_dict_fg = test_lpips_dict_fg = {}
             test_psnr_dict_bg = test_ssim_dict_bg = test_lpips_dict_bg = {}
-            Fourier_Phase_Similarity = Fourier_FFT_Low_Freq_Energy_Ratio = Fourier_Color_Tune_Sim = Fourier_Spectral_Realsm = {}
+            DySyn_dict = DySyn_previous_dict = DyTra_log_dict = DyTra_kl_dict = DyTra_previous_dict = {}
 
         # build view mapping for training vs novel views
         train_views = set(v.view for v in scene.getTrainCameras())
@@ -584,10 +586,11 @@ def render_compute_metrics(dataset: ModelParams, iteration: int, pipeline: Pipel
                 'val': compute_mean_metrics(val_lpips_dict_full),
                 'test': compute_mean_metrics(test_lpips_dict_full),
             },
-            'Fourier_Phase_Similarity': {'test': compute_mean_metrics(Fourier_Phase_Similarity)},
-            'Fourier_FFT_Low_Freq_Energy_Ratio': {'test': compute_mean_metrics(Fourier_FFT_Low_Freq_Energy_Ratio)},
-            'Fourier_Color_Tune_Sim': {'test': compute_mean_metrics(Fourier_Color_Tune_Sim)},
-            'Fourier_Spectral_Realsm': {'test': compute_mean_metrics(Fourier_Spectral_Realsm)}
+            'DySyn': {'test': compute_mean_metrics(DySyn_dict)},
+            'DySyn_previous': {'test': compute_mean_metrics(DySyn_previous_dict)},
+            'DyTra_log': {'test': compute_mean_metrics(DyTra_log_dict)},
+            'DyTra_kl': {'test': compute_mean_metrics(DyTra_kl_dict)},
+            'DyTra_previous': {'test': compute_mean_metrics(DyTra_previous_dict)}
         }
         
         # Add foreground and background metrics if seg_mask is used

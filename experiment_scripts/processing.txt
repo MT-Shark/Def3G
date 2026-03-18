@@ -1,0 +1,5 @@
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/BlockWallCollapse__bg298__FNYLX6_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/CartMove__bg206__kYmfIb_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/CatapultLaunch__bg285__oEOde8_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/ChainSuspend__bg231__ryNCAj_trajectory
+/media/SSD/siyuan/FreeGave/PhysicsBenchmark/mini_subset/Test/SinglePhysics/CrankPush__bg244__bthMYh_trajectory
