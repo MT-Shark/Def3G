@@ -1,0 +1,68 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "train",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "train.py",
+            "console": "integratedTerminal",
+            "args": [
+               "-s", "data/1-1_4-1_4-2_Office_sequence",
+                "-m", "output/1-1_4-1_4-2_Office_sequence",
+                "--max_time", "0.45",
+                "--is_blender"
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "8"
+            }
+        },
+        {
+            "name": "incremental_train",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "incremental_train.py",
+            "console": "integratedTerminal",
+            "args": [
+               "-s", "GVFi_datasets/pen1",
+                "-m", "output/increment/pen1",
+                "--eval",
+                "--is_blender",
+                "--incremental_warmup_time","0.25",
+                "--incremental_max_time", "0.75",
+                "--incremental_warmup_iterations" , "10000",
+                "--deform_max_time", "0.2",
+                "--skip_warmup",
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0"
+            }
+        }
+        ,
+        {
+            "name": "render_modified",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "render_modified.py",
+            "console": "integratedTerminal",
+            "args": [
+               "-m", "output/disk6_test/SecondRound/3-2_3-4_5-2_Office_sequence",
+                "--mode", "render",
+                "--max_time", "0.45",
+                "--iteration", "25000",
+                "--skip_train",
+                "--skip_val"
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0"
+            }
+        }
+    ]
+}

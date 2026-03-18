@@ -1,0 +1,96 @@
+2025-12-15 00:04:54.293675: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-12-15 00:04:54.295607: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-12-15 00:04:54.332841: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-12-15 00:04:54.902889: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+Optimizing output/Indoor_Reconstruction/8cam_focal18/1-2_1-3_CigarRoom_modified_sequence
+Output folder: output/Indoor_Reconstruction/8cam_focal18/1-2_1-3_CigarRoom_modified_sequence [15/12 00:04:55]
+Training progress:   0%|          | 0/25000 [00:00<?, ?it/s]Found transforms_train.json file, assuming PhysicsBenchmark data set! [15/12 00:04:55]
+Reading Training Transforms [15/12 00:04:55]
+Traceback (most recent call last):
+  File "train.py", line 335, in <module>
+    training(lp.extract(args), op.extract(args), pp.extract(args), args.test_iterations, args.save_iterations, args.K)
+  File "train.py", line 73, in training
+    scene = Scene(dataset, gaussians)
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/__init__.py", line 62, in __init__
+    scene_info = sceneLoadTypeCallbacks["PhysicsBenchmark"](args.source_path, args.white_background, args.eval ,'.jpg' ,depth_extension ,seg_extension )
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/dataset_readers.py", line 378, in readPhysicsBenchmark
+    train_cam_infos = readCamerasFromTransforms(
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/dataset_readers.py", line 245, in readCamerasFromTransforms
+    cam_name = os.path.join(path, frame["file_path"] + extension)
+KeyError: 'file_path'
+Training progress:   0%|          | 0/25000 [00:43<?, ?it/s]2025-12-15 00:05:42.366602: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-12-15 00:05:42.368468: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-12-15 00:05:42.406003: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-12-15 00:05:42.953568: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+Optimizing output/Indoor_Reconstruction/8cam_focal18/1-2_3-4_TelegraphRoom_modified_sequence
+Output folder: output/Indoor_Reconstruction/8cam_focal18/1-2_3-4_TelegraphRoom_modified_sequence [15/12 00:05:43]
+Training progress:   0%|          | 0/25000 [00:00<?, ?it/s]Found transforms_train.json file, assuming PhysicsBenchmark data set! [15/12 00:05:44]
+Reading Training Transforms [15/12 00:05:44]
+Traceback (most recent call last):
+  File "train.py", line 335, in <module>
+    training(lp.extract(args), op.extract(args), pp.extract(args), args.test_iterations, args.save_iterations, args.K)
+  File "train.py", line 73, in training
+    scene = Scene(dataset, gaussians)
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/__init__.py", line 62, in __init__
+    scene_info = sceneLoadTypeCallbacks["PhysicsBenchmark"](args.source_path, args.white_background, args.eval ,'.jpg' ,depth_extension ,seg_extension )
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/dataset_readers.py", line 378, in readPhysicsBenchmark
+    train_cam_infos = readCamerasFromTransforms(
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/dataset_readers.py", line 245, in readCamerasFromTransforms
+    cam_name = os.path.join(path, frame["file_path"] + extension)
+KeyError: 'file_path'
+Training progress:   0%|          | 0/25000 [00:52<?, ?it/s]2025-12-15 00:06:39.072612: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2025-12-15 00:06:39.074435: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2025-12-15 00:06:39.111295: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-12-15 00:06:39.658189: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+Optimizing output/Indoor_Reconstruction/8cam_focal18/3-1_3-3_15-1_TelegraphRoom_modified_sequence
+Output folder: output/Indoor_Reconstruction/8cam_focal18/3-1_3-3_15-1_TelegraphRoom_modified_sequence [15/12 00:06:40]
+Training progress:   0%|          | 0/25000 [00:00<?, ?it/s]Found transforms_train.json file, assuming PhysicsBenchmark data set! [15/12 00:06:40]
+Reading Training Transforms [15/12 00:06:40]
+Reading Val Transforms [15/12 00:07:19]
+Reading Test Transforms [15/12 00:07:28]
+Loading Training Cameras [15/12 00:08:15]
+Traceback (most recent call last):
+  File "train.py", line 335, in <module>
+    training(lp.extract(args), op.extract(args), pp.extract(args), args.test_iterations, args.save_iterations, args.K)
+  File "train.py", line 73, in training
+    scene = Scene(dataset, gaussians)
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/__init__.py", line 104, in __init__
+    self.train_cameras[resolution_scale] = cameraList_from_camInfos(scene_info.train_cameras, resolution_scale,
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/utils/camera_utils.py", line 65, in cameraList_from_camInfos
+    camera_list.append(loadCam(args, id, c, resolution_scale))
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/utils/camera_utils.py", line 52, in loadCam
+    return Camera(colmap_id=cam_info.uid, R=cam_info.R, T=cam_info.T,
+  File "/media/SSD/siyuan/NGV_GVFi/Def3G/scene/cameras.py", line 39, in __init__
+    self.original_image = image.clamp(0.0, 1.0).to(self.data_device)
+KeyboardInterrupt
+Training progress:   0%|          | 0/25000 [01:37<?, ?it/s]Traceback (most recent call last):
+  File "train.py", line 13, in <module>
+    import torch
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/__init__.py", line 1539, in <module>
+    from .functional import *  # noqa: F403
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/functional.py", line 9, in <module>
+    import torch.nn.functional as F
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/nn/__init__.py", line 1, in <module>
+    from .modules import *  # noqa: F403
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/nn/modules/__init__.py", line 2, in <module>
+    from .linear import Identity, Linear, Bilinear, LazyLinear
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/nn/modules/linear.py", line 7, in <module>
+    from .. import functional as F
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/nn/functional.py", line 25, in <module>
+    from .._jit_internal import boolean_dispatch, _overload, BroadcastingList1, BroadcastingList2, BroadcastingList3
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/_jit_internal.py", line 45, in <module>
+    import torch.package._mangling as package_mangling
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/package/__init__.py", line 1, in <module>
+    from .analyze.is_from_package import is_from_package
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/package/analyze/__init__.py", line 1, in <module>
+    from .find_first_use_of_broken_modules import find_first_use_of_broken_modules
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/package/analyze/find_first_use_of_broken_modules.py", line 3, in <module>
+    from ..package_exporter import PackagingError
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/site-packages/torch/package/package_exporter.py", line 53, in <module>
+    class _ModuleProviderAction(Enum):
+  File "/home/siyuan/anaconda3/envs/deformable_gaussian_env/lib/python3.8/enum.py", line 193, in __new__
+    enum_class = super().__new__(metacls, cls, bases, classdict)
+KeyboardInterrupt

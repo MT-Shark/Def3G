@@ -1,0 +1,13 @@
+# 忽略大型数据/输出目录
+PhysicBenchProgress/
+PhysicsBenchmark/
+output/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 日志文件
+*.log
+nohup*
